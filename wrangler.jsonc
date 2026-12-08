@@ -1,0 +1,9 @@
+{
+  // Static site served by Cloudflare Workers (static assets only, no Worker code).
+  "name": "louisebromby-com",
+  "compatibility_date": "2026-12-08",
+  "preview_urls": true,
+  "assets": {
+    "directory": "./public/"
+  }
+}
