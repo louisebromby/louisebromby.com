@@ -1,6 +1,6 @@
 import sys, pathlib
 OUT = pathlib.Path(sys.argv[1])
-LINKEDIN = "https://www.linkedin.com/in/louise-bromby-49b1b026/"
+LINKEDIN = "https://www.linkedin.com/in/louisebromby"
 
 SQUIGGLE = '''<svg class="squiggle" style="{style}" viewBox="0 0 600 300" fill="none" aria-hidden="true"><path d="M10 220 C 110 40, 220 40, 300 150 S 470 280, 560 90" stroke="{color}" stroke-width="{w}" stroke-linecap="round"/>{arrow}</svg>'''
 ARROW = '<path d="M520 92 L562 86 L556 128" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
