@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Louise Bromby</title>
+<meta name="description" content="Get in touch with Louise Bromby about learning and development consulting or freelance projects.">
+<meta property="og:title" content="Contact | Louise Bromby">
+<meta property="og:description" content="Get in touch with Louise Bromby about learning and development consulting or freelance projects.">
+<meta property="og:image" content="https://louisebromby.com/images/louise-portrait.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Josefin+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Louise Bromby, home"><span>Louise</span><span>Bromby</span></a>
+    <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/services">Services</a><a href="/work">Work</a><a href="/about">About</a><a class="btn btn-primary" href="/contact">Let's talk</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <svg class="squiggle" style="right:-6%;bottom:-3rem;width:30%" viewBox="0 0 600 300" fill="none" aria-hidden="true"><path d="M10 220 C 110 40, 220 40, 300 150 S 470 280, 560 90" stroke="var(--blue)" stroke-width="9" stroke-linecap="round"/><path d="M520 92 L562 86 L556 128" stroke="var(--blue)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="marker" style="left:60%;bottom:8%" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="none" stroke="#23b87a" stroke-width="7"/></svg>
+  <div class="wrap">
+    <span class="kicker">Contact</span>
+    <h1>Let's build something your people will actually want to learn from.</h1>
+    <p class="lead">Tell me a little about your team and what's changing. I'll get back to you within two working days.</p>
+  </div>
+</section>
+<section class="band band-white">
+  <div class="wrap split" style="align-items:start">
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New enquiry from louisebromby.com">
+      <input type="hidden" name="from_name" value="louisebromby.com">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="organisation">Organisation</label><input id="organisation" name="organisation" autocomplete="organization"></div>
+      <div><label for="message">How can I help?</label><textarea id="message" name="message" required></textarea></div>
+      <div><button class="btn btn-primary" type="submit">Send message</button></div>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+    <div>
+      <h2>Prefer LinkedIn?</h2>
+      <p class="lead">Connect with me and send a message there instead.</p>
+      <div class="actions"><a class="btn btn-ghost" href="https://www.linkedin.com/in/louise-bromby-49b1b026/" rel="noopener" target="_blank">Connect on LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+<script>
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target, status = document.getElementById('form-status');
+  status.textContent = 'Sending...';
+  try {
+    const res = await fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+    const data = await res.json();
+    if (data.success) { form.reset(); status.textContent = "Thanks! Your message is on its way, and I'll be in touch soon."; }
+    else { status.textContent = 'Sorry, something went wrong. Please try again or reach me on LinkedIn.'; }
+  } catch (err) { status.textContent = 'Sorry, something went wrong. Please try again or reach me on LinkedIn.'; }
+});
+</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Louise Bromby. Learning Experience Designer and Strategist.</span>
+    <span><a href="https://www.linkedin.com/in/louise-bromby-49b1b026/" rel="noopener" target="_blank">LinkedIn</a> &middot; <a href="/contact">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>
